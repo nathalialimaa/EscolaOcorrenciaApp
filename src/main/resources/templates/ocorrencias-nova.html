@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nova Ocorrência</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/}">Escola Ocorrências</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" th:href="@{/estudantes}">Estudantes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" th:href="@{/professores}">Professores</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" th:href="@{/ocorrencias/nova}">Ocorrências</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <h1>Registrar Nova Ocorrência</h1>
+
+    <form th:action="@{/ocorrencias/nova}" th:object="${form}" method="post">
+      <div>
+        <label
+          >Data e Hora:
+          <input type="datetime-local" th:field="*{data}" required />
+        </label>
+      </div>
+
+      <div>
+        <label
+          >Local:
+          <input type="text" th:field="*{local}" required />
+        </label>
+      </div>
+
+      <div>
+        <label
+          >Descrição:
+          <input type="text" th:field="*{descricao}" required />
+        </label>
+      </div>
+
+      <div>
+        <label
+          >Informações Adicionais:
+          <input type="text" th:field="*{infoAdicional}" />
+        </label>
+      </div>
+
+      <div>
+        <label
+          >Professor:
+          <select th:field="*{professorCodigo}" required>
+            <option value="">Todos</option>
+            <option
+              th:each="prof : ${professores}"
+              th:value="${prof.codigo}"
+              th:text="${prof.codigo + ' - ' + prof.nome}"
+            ></option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label
+          >Estudante:
+          <select th:field="*{estudanteMatricula}" required>
+            <option value="">Todos</option>
+            <option
+              th:each="est : ${estudantes}"
+              th:value="${est.matricula}"
+              th:text="${est.matricula + ' - ' + est.nome}"
+            ></option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <button type="submit">Registrar</button>
+      </div>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
